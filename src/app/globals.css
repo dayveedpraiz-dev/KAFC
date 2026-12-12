@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme static {
+  /* Surfaces */
+  --color-ink-950: #050506;
+  --color-ink-900: #09090b;
+  --color-ink-850: #0e0e11;
+  --color-ink-800: #131317;
+  --color-ink-750: #18181d;
+  --color-ink-700: #1f1f25;
+  --color-ink-600: #2a2a32;
+  --color-ink-500: #3b3b45;
+
+  /* APF gold (sampled from the logo triangle) */
+  --color-gold-50: #fdf8ea;
+  --color-gold-100: #fbefcf;
+  --color-gold-200: #f6dfa0;
+  --color-gold-300: #f0ca6b;
+  --color-gold-400: #e9b743;
+  --color-gold-500: #e0a52a;
+  --color-gold-600: #bf871b;
+  --color-gold-700: #926718;
+  --color-gold-800: #684a15;
+  --color-gold-900: #3d2c0e;
+
+  /* Poster red, for vote actions and alerts */
+  --color-ember-300: #ff8a8f;
+  --color-ember-400: #ff4d57;
+  --color-ember-500: #e5202e;
+  --color-ember-600: #c01523;
+  --color-ember-700: #8f101b;
+
+  --color-ivory: #f7f4ed;
+  --color-mist: #aaa59b;
+  --color-smoke: #77736b;
+
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-shimmer: shimmer 7s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 1.8s ease-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(229 32 46 / 0.65); }
+  80%, 100% { box-shadow: 0 0 0 10px rgb(229 32 46 / 0); }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  /* Metallic gold lettering, echoing the KCFA poster */
+  .text-gold-metal {
+    background-image: linear-gradient(
+      100deg,
+      #8a6115 0%,
+      #e9b743 18%,
+      #fff1c4 32%,
+      #e0a52a 46%,
+      #a97a1a 60%,
+      #f6dfa0 76%,
+      #c58d1e 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gold-metal-animated {
+    animation: shimmer 7s linear infinite;
+  }
+
+  /* Hairline gold rule with fade, like the logo's "—— APF COMMUNITY ——" */
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+  }
+
+  /* Diagonal hatch strip from the poster footer */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -60deg,
+      rgb(247 244 237 / 0.85) 0 2px,
+      transparent 2px 7px
+    );
+  }
+  .hatch-gold {
+    background-image: repeating-linear-gradient(
+      -60deg,
+      rgb(224 165 42 / 0.55) 0 2px,
+      transparent 2px 8px
+    );
+  }
+
+  /* Soft gold card edge */
+  .edge-gold {
+    box-shadow:
+      inset 0 0 0 1px rgb(224 165 42 / 0.16),
+      0 30px 60px -30px rgb(0 0 0 / 0.8);
+  }
+
+  /* Film grain overlay */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
+  }
+
+  /* Viewfinder corners (camera framing marks) */
+  .viewfinder {
+    --vf: rgb(240 202 107 / 0.95);
+    --vf-size: 18px;
+    background:
+      linear-gradient(var(--vf), var(--vf)) top left / var(--vf-size) 2px no-repeat,
+      linear-gradient(var(--vf), var(--vf)) top left / 2px var(--vf-size) no-repeat,
+      linear-gradient(var(--vf), var(--vf)) top right / var(--vf-size) 2px no-repeat,
+      linear-gradient(var(--vf), var(--vf)) top right / 2px var(--vf-size) no-repeat,
+      linear-gradient(var(--vf), var(--vf)) bottom left / var(--vf-size) 2px no-repeat,
+      linear-gradient(var(--vf), var(--vf)) bottom left / 2px var(--vf-size) no-repeat,
+      linear-gradient(var(--vf), var(--vf)) bottom right / var(--vf-size) 2px no-repeat,
+      linear-gradient(var(--vf), var(--vf)) bottom right / 2px var(--vf-size) no-repeat;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reveal-on-scroll (progressive: content is visible without JS) */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
